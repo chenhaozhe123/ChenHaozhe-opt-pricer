@@ -10,25 +10,21 @@ jobs:
   quality:
     name: Lint and Test
     runs-on: ubuntu-latest
-
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
-
-    - name: Set up Python 3.12
-      uses: actions/setup-python@v5
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
       with:
         python-version: "3.12"
-
-    - name: Install dependencies
-      run: |
+    - run: |
         python -m pip install --upgrade pip
         pip install -e ".[dev]"
+    - run: ruff check src
+    - run: pytest
 
-    - name: Lint with ruff
-      run: |
-        ruff check src
-
-    - name: Test with pytest
-      run: |
-        pytest
+  build-docker:
+    name: Build Docker Image
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Build the Docker image
+      run: docker build . --file Dockerfile --tag optpricer:test
