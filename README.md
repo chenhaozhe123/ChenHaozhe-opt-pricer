@@ -22,3 +22,11 @@ optpricer price --S 100 --K 100 --T 1 --r 0.05 --sigma 0.2 --type call
 
 # Calculate implied volatility
 optpricer implied-vol --price 10.450583572185565 --S 100 --K 100 --T 1 --r 0.05 --type call
+
+## Docker Execution
+
+If you have Docker installed, you can run this tool without setting up a Python environment:
+
+```bash
+docker build -t optpricer .
+docker run --rm optpricer price --S 100 --K 100 --T 1 --r 0.05 --sigma 0.2 --type call
